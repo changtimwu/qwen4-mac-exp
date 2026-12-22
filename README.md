@@ -1,6 +1,6 @@
 # qwen4-mac-exp
 
-Experiments running **Qwen 4** locally on Apple Silicon Macs.
+Experiments running **Qwen 4** (`Qwen4-35B-A3B`, 4-bit) locally on Apple Silicon Macs with the [Splash](https://github.com/incoai/splash) inference engine. The work reproduces, and then extends, the tests from [a YouTube video](https://www.youtube.com/watch?v=ayxQ_vkuUqM) that runs this model on a 16 GB Mac mini.
 
 > [!WARNING]
 > **Splash is not a general-purpose GGUF runner, and it does not replace llama.cpp.**
@@ -25,35 +25,81 @@ Experiments running **Qwen 4** locally on Apple Silicon Macs.
 >
 > For any other model, use llama.cpp, LM Studio, Ollama or MLX instead.
 
-## Goals
+## Results at a glance
 
-- Get Qwen 4 (starting with `Qwen4-35B-A3B`, 4-bit) running on a Mac.
-- Compare inference engines (Splash, Sushi, llama.cpp, MLX, etc.) on throughput, memory use and long-context accuracy.
-- Record setups, flags and benchmark results so runs can be reproduced.
+These results come from an Apple M6 with 32 GB of RAM, running macOS 27.0.1, with model `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS` and DFlash2 speculative decoding. The test asks the model to retrieve 3 codes and 24 records from a long document. A file passes ("golden") only with every record in order, all codes, and at least 40 tok/s.
 
-## Reference setup (from the video)
+The profiles:
+- **A (video):** the video's flags, with expert memory capped at 5800M (40K) or 5400M (100K). Most experts stream from the SSD.
+- **B (auto):** the same flags with automatic expert memory, so all 16.6 GB of experts stay in RAM.
 
-The reference video runs the following setup. These are the video's own claims; this repo has not reproduced them yet.
+**40K tokens** ([details](benchmarks/40k/README.md)):
 
-| Item | Value |
-|---|---|
-| Hardware | Base 16GB Mac mini, 256GB SSD, macOS 27.0 |
-| Model | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
-| Quant | [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) UD-IQ4_XS (~30 GiB); UD-Q4_K_XL for coding |
-| Engine | [Splash](https://github.com/incoai/splash) 1.8.2 with DFlash2 speculative decoding |
-| Reported speed | ~54 tok/s @ 40K ctx, ~43 tok/s @ 100K ctx |
+| Splash | Profile | Median tok/s | First text | Records /72 | Golden |
+|---|---|---:|---:|---:|---:|
+| 1.8.2 (video, 16 GB Mac mini) | A | 53.88 | 32.5 s | 72 | 3/3 |
+| 1.8.2 | A | 53.64 | 28.8 s | **72** | **3/3** |
+| 1.8.2 | B | 173.24 | 27.5 s | 63 | 2/3 |
+| 1.9.1 | A | 55.92 | 22.7 s | 61 | 1/3 |
+| 1.9.1 | B | **178.65** | **19.9 s** | 61 | 1/3 |
 
-Base Splash flags from the reference:
+**100K tokens** ([details](benchmarks/100k/README.md)). The video didn't publish its 100K prompts, so these runs use approximate prompts built from its 40K ones:
 
-```sh
---language-only --max-concurrent-requests 1 --reasoning-effort none \
---kv-format nvfp4 --state-format bf16 --ple-memory 64M --max-cache-disk 0
-```
+| Splash | Profile | Median tok/s | First text | Records /72 | Golden |
+|---|---|---:|---:|---:|---:|
+| 1.8.2 (video, its own prompts) | A | 43.36 | 80.0 s | 72 | 3/3 |
+| 1.8.2 | A | 46.34 | ~77 s | 69 | 2/3 |
+| 1.8.2 | B | 165.51 | ~71.5 s | 69 | 2/3 |
+| 1.9.1 | B | **170.57** | **~52 s** | 69 | 2/3 |
 
-Per-profile additions:
+Key findings:
+- **The video reproduces exactly on Splash 1.8.2.** With the same flags, all three 40K answers are byte-identical to the video's, at the same speed.
+- **32 GB is about 3.2–3.5× faster.** All experts fit in RAM, so generation runs at about 165–180 tok/s against about 45–55 tok/s with the video's 16 GB-sized cap.
+- **Accuracy on these prompts depends on small differences.** Every failure is one record skipped or added, which shifts the rows after it. Results change between Splash 1.8.2 and 1.9.1, and between streamed and resident experts. One run per file can't tell engine quality from luck.
+- **1.9.1 reads long prompts faster.** At 100K tokens, the first text arrives after about 52 s, against about 71.5 s on 1.8.2.
 
-- 100K context: `--max-context 102400 --expert-memory 5400M`
-- 40K context (peak speed): `--max-context 43K --expert-memory 5800M`
+## Memory usage
+
+These measurements use Splash 1.9.1 with profile B (all experts in RAM) and a 100K context, on a 32 GB M6. "Wired" memory is locked in RAM and can't be compressed or swapped. It comes from `vm_stat`, sampled every second during a 100K-token request.
+
+| State | Wired memory |
+|---|---:|
+| Baseline, no Splash running | 2.5 GiB |
+| Splash loaded, idle | 22.2 GiB |
+| **Peak during a 100K-token request** | **23.0 GiB** |
+| Left for macOS, apps and other models | **~9 GiB** |
+
+At peak, Splash itself takes about 20.5 GiB. It sizes itself to a budget from Metal: the GPU working set macOS recommends on this Mac (24.96 GiB), minus a 1 GiB margin, gives a 23.96 GiB hard budget. Splash's own plan, from `GET /status` → `memory_plan.budget`:
+
+| Part | Size |
+|---|---:|
+| Model weights (all experts resident) | 18.53 GiB |
+| Prefill work buffers | 0.60 GiB |
+| Runtime overhead reserve | 0.50 GiB |
+| DFlash2 draft weights | 0.38 GiB |
+| Pipeline reserve | 0.25 GiB |
+| Recurrent state, PLE row cache | 0.16 GiB |
+| Fixed runtime, as Splash reports it (`fixed_runtime_bytes`) | 20.35 GiB |
+| KV cache capacity (NVFP4, the rest of the budget) | 3.44 GiB |
+
+The parts above add up to slightly more than Splash's own fixed figure. Splash doesn't say how it combines them.
+
+**Running other models next to it:** the ~9 GiB left over is shared with macOS and your apps, which realistically leaves about 4–6 GiB.
+- **Small speech models probably fit**, for example Qwen3-ASR-0.6B, Whisper large-v3-turbo or Kokoro TTS. Running them on the CPU or Neural Engine avoids competing with Splash for the GPU.
+- **A second large LLM won't fit.**
+- **If you need more room**, cap Splash with `--expert-memory`, for example `12G`. Speed then falls somewhere between 54 and 175 tok/s, not yet measured.
+
+Co-hosting hasn't been tested yet.
+
+## NVFP4 KV cache in software
+
+The video's flags include `--kv-format nvfp4`. This stores the attention KV cache (the model's memory of the prompt) in **NVFP4**, NVIDIA's 4-bit floating-point format:
+- each value is a 4-bit float (E2M1: 1 sign bit, 2 exponent bits, 1 mantissa bit);
+- each block of 16 values shares one 8-bit FP8 (E4M3) scale.
+
+Splash's engine names this layout `e2m1_e4m3_scale_per_16`. That works out to about 4.5 bits per value, against 8+ bits for Splash's default `int8` cache and 16 bits for `bf16`. So a 100K-token context fits in about 3.4 GiB.
+
+NVIDIA's Blackwell GPUs compute NVFP4 directly in hardware. Metal has no FP4 or FP8 number types (its smallest floats are `half` and `bfloat`), so Splash **does it in software**: its Metal kernels pack each new key and value into 4-bit codes with their block scales, then unpack and rescale them on the fly during attention. Splash's help text says Qwen4-35B-A3B was trained with this 4-bit KV format, and it offers `nvfp4` for that model only. Using it therefore matches how the model was trained, rather than adding a new loss of precision, while roughly halving the cache size against `int8`.
 
 ## Setup
 
@@ -61,10 +107,10 @@ Install Splash with Homebrew:
 
 ```sh
 brew install incoai/tap/splash
-splash --version   # tested with 1.9.1
+splash --version   # 1.9.1 at the time of writing
 ```
 
-Splash has no separate download command: the first `splash serve` downloads the model and its matching DFlash2 draft into `~/.cache/huggingface/hub/`.
+Splash has no separate download command. The first `splash serve` downloads the model and its matching DFlash2 draft into `~/.cache/huggingface/hub/`:
 
 | Download | Size |
 |---|---|
@@ -79,7 +125,7 @@ splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --language-only
 splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --language-only --offline
 ```
 
-The server listens on `http://127.0.0.1:8000` by default (change it with `--port`). It serves a chat page and OpenAI-compatible and Anthropic Messages APIs. It frees its memory after 10 minutes without a request (`--idle-release`) and reloads on the next request.
+The server listens on `http://127.0.0.1:8000` by default; change it with `--port`. It serves a chat page, plus OpenAI-compatible and Anthropic Messages APIs. It frees its memory after 10 minutes without a request (`--idle-release`) and reloads on the next request.
 
 Quick test:
 
@@ -91,23 +137,61 @@ curl -s http://127.0.0.1:8000/v1/chat/completions \
        "max_tokens":40}'
 ```
 
-## Layout
+### Serving profiles
 
-The repo has no structure yet. A likely layout:
+The video's tuned flags (see its [Splash deep dive](https://github.com/Barty-Bart/local-ai-resources/blob/main/youtube/2026-12-20-qwen-4-16gb-mac-mini/SPLASH-DEEP-DIVE.md)):
+
+```sh
+splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --offline \
+  --language-only --max-concurrent-requests 1 --reasoning-effort none \
+  --kv-format nvfp4 --state-format bf16 --ple-memory 64M --max-cache-disk 0 \
+  --max-context 43K --expert-memory 5800M      # 40K profile (16 GB Mac)
+# or --max-context 102400 --expert-memory 5400M # 100K profile (16 GB Mac)
+```
+
+On a 32 GB Mac, leave out `--expert-memory`, so that all experts load into RAM. This was 3.2–3.5× faster in every test here.
+
+### Running Splash 1.8.2 (the video's version)
+
+The Homebrew tap only installs the latest version. To run 1.8.2 alongside it, download the release tarball named in the tap's 1.8.2 formula, check it, and run its launcher:
+
+```sh
+mkdir -p ~/opt/splash-1.8.2 && cd ~/opt/splash-1.8.2
+curl -LO https://github.com/incoai/splash/releases/download/1.8.2/splash-1.8.2-arm64-macos26.tar.gz
+echo "8c4c9fa83cec4aebeaea3a4e2a2d393b8c47b720511ccd51a563008aac50ecbd  splash-1.8.2-arm64-macos26.tar.gz" | shasum -a 256 -c -
+tar -xzf splash-1.8.2-arm64-macos26.tar.gz
+L=$PWD/splash-1.8.2-arm64-macos26
+PYTHONDONTWRITEBYTECODE=1 $L/python/bin/python3 -s -u $L/install/launcher.py --version   # Splash 1.8.2
+```
+
+Both versions share the same downloaded model files.
+
+## Repository layout
 
 ```
-engines/      # per-engine setup notes and scripts
-benchmarks/   # benchmark scripts and raw results
-notes/        # findings and observations
+benchmarks/
+  40k/       run.py (benchmark runner and grader), results, README
+  100k/      build.py (pads the 40K prompts to ~100K tokens), results, README
 ```
+
+The prompts come from the reference repo and aren't copied here. Each benchmark README explains how to fetch them, or how to rebuild them.
 
 ## Local environment
 
 | Machine | Chip | RAM | macOS | Splash | Status |
 |---|---|---|---|---|---|
-| Mac #1 | Apple M6 | 32 GB | 27.0.1 | 1.9.1 | Serves UD-IQ4_XS; not benchmarked yet |
+| Mac #1 | Apple M6 (12-core GPU) | 32 GB | 27.0.1 | 1.9.1 (Homebrew), 1.8.2 (tarball) | 40K and 100K benchmarks run; memory measured |
+
+## Next steps
+
+- Measure co-hosting with a speech model (ASR/TTS): memory, and how much Splash slows down.
+- Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
+- Repeat the runs to separate engine differences from run-to-run luck.
+- Compare other engines (Sushi, llama.cpp, MLX).
 
 ## References
 
 - Video: [Local AI on a 16GB Mac Mini… This Feels Different (Qwen 4)](https://www.youtube.com/watch?v=ayxQ_vkuUqM)
 - Resources: [Barty-Bart/local-ai-resources: 2026-12-20-qwen-4-16gb-mac-mini](https://github.com/Barty-Bart/local-ai-resources/tree/main/youtube/2026-12-20-qwen-4-16gb-mac-mini)
+- [Splash](https://github.com/incoai/splash) and its [Homebrew tap](https://github.com/incoai/homebrew-tap)
+- Model: [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
