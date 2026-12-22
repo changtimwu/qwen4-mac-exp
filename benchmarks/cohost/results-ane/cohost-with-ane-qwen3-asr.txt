@@ -1,0 +1,1 @@
+requests 29 ok 29 | latency median 2.96s min 2.69s max 3.44s | GPU util mean 96% max 100%

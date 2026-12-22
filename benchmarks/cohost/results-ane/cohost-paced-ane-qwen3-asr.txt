@@ -1,0 +1,1 @@
+requests 13 ok 13 | latency median 2.95s min 2.51s max 3.15s | GPU util mean 89% max 100%

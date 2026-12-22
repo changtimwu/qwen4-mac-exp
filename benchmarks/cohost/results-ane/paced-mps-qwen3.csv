@@ -1,0 +1,4 @@
+label,file,input_tokens,reused,generated,reasoning,finish,first_s,wall_s,stream_tps,rows,codes,valid24,blocks,anywhere,accurate,golden,answer_sha256
+paced-mps-qwen3,7,40586,0,770,0,stop,21.33,26.12,160.54,23,3,True,7/8/8,23,False,fail,782df7cfb2664a535b1b1588e5624098e7a985058b701b7c2ec7f9e605fce442
+paced-mps-qwen3,8,40828,0,779,0,stop,22.26,27.0,164.29,24,3,True,8/8/8,24,True,pass,1566c5f572760b674cfe279b09cc9e90ffe6ee27f6cae00707eaf0c79162ae74
+paced-mps-qwen3,9,40466,0,767,0,stop,22.87,27.33,171.42,24,3,True,8/8/8,24,True,pass,539763ad01ded09f666350f6e1a45934e4578b1c0214d99e2e1d505a86038dd5

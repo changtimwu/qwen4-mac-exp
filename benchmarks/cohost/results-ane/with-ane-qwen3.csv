@@ -1,0 +1,4 @@
+label,file,input_tokens,reused,generated,reasoning,finish,first_s,wall_s,stream_tps,rows,codes,valid24,blocks,anywhere,accurate,golden,answer_sha256
+with-ane-qwen3,7,40586,0,771,0,stop,24.05,30.15,126.19,22,3,True,6/8/8,23,False,fail,03725681347df217792810d992cf913a15948e455c19184d10ff8cda39996ebd
+with-ane-qwen3,8,40828,0,779,0,stop,25.23,31.12,132.13,24,3,True,8/8/8,24,True,pass,1566c5f572760b674cfe279b09cc9e90ffe6ee27f6cae00707eaf0c79162ae74
+with-ane-qwen3,9,40466,0,767,0,stop,24.97,29.19,181.57,24,3,True,8/8/8,24,True,pass,539763ad01ded09f666350f6e1a45934e4578b1c0214d99e2e1d505a86038dd5

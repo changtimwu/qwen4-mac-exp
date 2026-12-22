@@ -97,7 +97,17 @@ The parts above add up to slightly more than Splash's own fixed figure. Splash d
 | ASR, 55 s clip | 2.3 s | 9.1 s (about 4× slower) |
 | Peak wired memory | 23.0 GiB (Splash) | 25.6 GiB, with compression and 1.1 GB of swap |
 
-On Torch MPS, ASR took ~3.3 GiB. Running it on the Neural Engine is the next thing to try.
+On Torch MPS, ASR took ~3.3 GiB.
+
+**ASR on the Neural Engine** ([details](benchmarks/cohost/README.md#asr-on-the-neural-engine-2026-12-23-follow-up-to-issue-1)). These rows use a fixed pace of one 28 s clip every 7 s, so each setup handles the same amount of audio:
+
+| ASR | Splash tok/s | ASR latency (28 s clip), alone → under load | ASR memory |
+|---|---:|---:|---:|
+| Qwen3-ASR on the GPU (MPS) | −8% | 1.04 s → 4.04 s | ~3.3 GiB wired |
+| Qwen3-ASR on the Neural Engine (speech-swift, Core ML) | −10% | 2.58 s → 2.95 s | ~0 wired, 413 MB |
+| Parakeet TDT v3 on the Neural Engine | −1% | 0.08 s → 0.15 s | (same process) |
+
+The Neural Engine keeps ASR fast under load and saves ~3 GiB, but it doesn't spare Splash: shared memory bandwidth, CPU and power still slow Splash about as much as the GPU version did. The Neural Engine build of Qwen3-ASR only accepts clips up to 30 s. Parakeet is the lightest option but doesn't support Chinese.
 
 ## NVFP4 KV cache in software
 
@@ -193,7 +203,7 @@ The prompts come from the reference repo and aren't copied here. Each benchmark 
 
 ## Next steps
 
-- Run Qwen3-ASR on the Neural Engine, so it stops competing with Splash for the GPU.
+- Add splitting into ≤30 s pieces for Neural Engine Qwen3-ASR, and test it with live, real-time audio.
 - Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
 - Repeat the runs to separate engine differences from run-to-run luck.
 - Compare other engines (Sushi, llama.cpp, MLX).
