@@ -32,6 +32,42 @@ Per-profile additions:
 - 100K context: `--max-context 102400 --expert-memory 5400M`
 - 40K context (peak speed): `--max-context 43K --expert-memory 5800M`
 
+## Setup
+
+Install Splash with Homebrew:
+
+```sh
+brew install incoai/tap/splash
+splash --version   # tested with 1.9.1
+```
+
+Splash has no separate download command: the first `splash serve` downloads the model and its matching DFlash2 draft into `~/.cache/huggingface/hub/`.
+
+| Download | Size |
+|---|---|
+| `unsloth/Qwen4-35B-A3B-GGUF` (UD-IQ4_XS, 2 split files) | ~30 GB |
+| `incoai/Qwen4-35B-A3B-DFlash2` (draft) | ~754 MB |
+
+```sh
+# First run: downloads, then serves
+splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --language-only
+
+# Later runs: use the cached files without contacting the Hub
+splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --language-only --offline
+```
+
+The server listens on `http://127.0.0.1:8000` by default (change it with `--port`). It serves a chat page and OpenAI-compatible and Anthropic Messages APIs. It frees its memory after 10 minutes without a request (`--idle-release`) and reloads on the next request.
+
+Quick test:
+
+```sh
+curl -s http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+       "messages":[{"role":"user","content":"Say hello in one short sentence."}],
+       "max_tokens":40}'
+```
+
 ## Layout
 
 The repo has no structure yet. A likely layout:
@@ -44,7 +80,9 @@ notes/        # findings and observations
 
 ## Local environment
 
-_Fill in for each machine tested: chip, RAM, macOS version, free disk._
+| Machine | Chip | RAM | macOS | Splash | Status |
+|---|---|---|---|---|---|
+| Mac #1 | Apple M6 | 32 GB | 27.0.1 | 1.9.1 | Serves UD-IQ4_XS; not benchmarked yet |
 
 ## References
 
