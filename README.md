@@ -2,6 +2,29 @@
 
 Experiments running **Qwen 4** locally on Apple Silicon Macs.
 
+> [!WARNING]
+> **Splash is not a general-purpose GGUF runner, and it does not replace llama.cpp.**
+> Splash reads GGUF (and MLX) files, but it only serves a fixed list of model families. Each family needs a DFlash2 draft model trained for it and Metal kernels written for its shapes. It identifies the family from the model's own configuration and GGUF headers, not from the repository name. Any other architecture is refused before the weights download, with `no DFlash2 draft is known for the <name> family`.
+>
+> Families supported in Splash 1.9.1 (`install/families.py`):
+> - Qwen3.8-27B
+> - Qwen3.6-35B-A3B
+> - Qwen3.5-122B-A10B (including the Ornith-1.5-122B fine-tune)
+> - Qwen3.8-Flash-Next
+> - Qwen4-35B-A3B
+> - Flint
+> - Inkling-2-Mini
+> - Muse-Glimmer-1.5-30B
+>
+> To list the families your install supports, run the command below. It prints JSON keyed by family name, with the options each family can use.
+>
+> ```sh
+> P=$(brew --prefix incoai/tap/splash)/libexec
+> $P/python/bin/python3 $P/install/families.py | python3 -c 'import json,sys; print("\n".join(json.load(sys.stdin)))'
+> ```
+>
+> For any other model, use llama.cpp, LM Studio, Ollama or MLX instead.
+
 ## Goals
 
 - Get Qwen 4 (starting with `Qwen4-35B-A3B`, 4-bit) running on a Mac.
