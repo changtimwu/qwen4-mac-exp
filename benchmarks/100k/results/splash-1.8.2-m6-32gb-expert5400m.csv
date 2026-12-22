@@ -1,0 +1,4 @@
+label,file,input_tokens,reused,generated,reasoning,finish,first_s,wall_s,stream_tps,rows,codes,valid24,blocks,anywhere,accurate,golden,answer_sha256
+splash-1.8.2-m6-32gb-expert5400m,7,99972,0,769,0,stop,76.99,94.6,43.62,24,3,True,8/8/8,24,True,pass,280c5cc0a942966f72c1b44fee0c1071ec395d2a05ff9bc8015702df5a019a49
+splash-1.8.2-m6-32gb-expert5400m,8,99989,0,779,0,stop,76.3,93.09,46.34,24,3,True,8/8/8,24,True,pass,1566c5f572760b674cfe279b09cc9e90ffe6ee27f6cae00707eaf0c79162ae74
+splash-1.8.2-m6-32gb-expert5400m,9,99965,0,766,0,stop,77.16,92.97,48.41,21,3,True,8/8/5,23,False,fail,b8b8393c43dd4d431ade7517eb8eed6ae9630d0784e59e548645e6e6131cb8d8

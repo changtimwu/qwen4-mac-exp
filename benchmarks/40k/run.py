@@ -11,7 +11,7 @@ Usage:
   python3 run.py --bank path/to/files.json --label splash-5800m
 Standard library only.
 """
-import argparse, csv, hashlib, json, re, statistics, time, urllib.request
+import argparse, csv, hashlib, json, re, statistics, time, urllib.request, uuid
 from collections import Counter
 from pathlib import Path
 
@@ -55,6 +55,7 @@ def assess(target, text):
 
 def stream_chat(url, model, text):
     body = json.dumps({
+        'cache_salt': uuid.uuid4().hex,  # a fresh prompt-cache namespace per request: no reuse
         'model': model,
         'messages': [{'role': 'user', 'content': text}],
         'temperature': 0,
@@ -97,6 +98,7 @@ def main():
     ap.add_argument('--model', default='unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS')
     ap.add_argument('--label', required=True, help='name for this run, e.g. splash-5800m')
     ap.add_argument('--files', default='7,8,9')
+    ap.add_argument('--prefix', default='n40', help="bank key prefix: n40 (40K) or n100 (../100k/files-100k.json)")
     ap.add_argument('--out', default=str(Path(__file__).resolve().parent / 'results'))
     a = ap.parse_args()
 
@@ -105,7 +107,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     rows, answers = [], {}
     for f in a.files.split(','):
-        target = bank['n40-' + f]
+        target = bank[f'{a.prefix}-{f}']
         assert hashlib.sha256(target['text'].encode()).hexdigest() == target['sha'], 'prompt hash mismatch'
         print(f'file {f}: sending {len(target["text"]):,} chars ...', flush=True)
         text, usage, finish, t0, first, end = stream_chat(a.url, a.model, target['text'])

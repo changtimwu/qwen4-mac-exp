@@ -4,3 +4,4 @@
 models/
 .venv/
 __pycache__/
+benchmarks/100k/files-100k.json
