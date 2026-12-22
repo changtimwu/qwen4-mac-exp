@@ -66,6 +66,7 @@ Every code and every returned value is correct. Only the record order is off.
   - File 9 is borderline. 1.8.2 gets it right only with streamed experts (A). The resident-experts path (B) and both 1.9.1 profiles all produce the same skipped-record answer.
   - File 7 broke only on 1.9.1.
   - Each case is one row going wrong, so the small numerical differences between these settings are enough to change the result. One run per file can't separate engine quality from luck on these prompts.
+- **1.9.1's output changes between server starts.** Two later 1.9.1 B runs, from the [co-hosting test](../cohost/README.md), returned the video's correct answer for file 7 (`280c5c…`). The table's 1.9.1 B run failed file 7. File 9 failed every time, but with three different wrong answers (`49196a…` twice, `08a997…` once). So the 1.9.1 results above are one sample each, not a fixed result. Splash's own help says its default `--verify-rows auto` can make greedy output differ from run to run. All 1.8.2 runs matched their earlier answers.
 - **Speed:** with all experts in RAM (B), generation runs about 3.2× faster (about 175 tok/s) on a 32 GB Mac. With the video's memory cap, this M6 runs at the same speed as the video's 16 GB Mini.
 - **1.9.1 vs 1.8.2:** 1.9.1 shows the first text about 6–8 s sooner and generates slightly faster. On this test it scores 61/72 against 72/72 (A) or 63/72 (B) for 1.8.2.
 

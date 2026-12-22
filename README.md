@@ -55,7 +55,7 @@ The profiles:
 Key findings:
 - **The video reproduces exactly on Splash 1.8.2.** With the same flags, all three 40K answers are byte-identical to the video's, at the same speed.
 - **32 GB is about 3.2–3.5× faster.** All experts fit in RAM, so generation runs at about 165–180 tok/s against about 45–55 tok/s with the video's 16 GB-sized cap.
-- **Accuracy on these prompts depends on small differences.** Every failure is one record skipped or added, which shifts the rows after it. Results change between Splash 1.8.2 and 1.9.1, and between streamed and resident experts. One run per file can't tell engine quality from luck.
+- **Accuracy on these prompts depends on small differences.** Every failure is one record skipped or added, which shifts the rows after it. Results change between Splash 1.8.2 and 1.9.1, and between streamed and resident experts. 1.9.1's output also changes between server starts: file 7 failed once and passed twice. So treat single 1.9.1 runs as samples, not fixed results.
 - **1.9.1 reads long prompts faster.** At 100K tokens, the first text arrives after about 52 s, against about 71.5 s on 1.8.2.
 
 ## Memory usage
@@ -89,7 +89,15 @@ The parts above add up to slightly more than Splash's own fixed figure. Splash d
 - **A second large LLM won't fit.**
 - **If you need more room**, cap Splash with `--expert-memory`, for example `12G`. Speed then falls somewhere between 54 and 175 tok/s, not yet measured.
 
-Co-hosting hasn't been tested yet.
+**Tested with Qwen3-ASR-0.6B** ([details](benchmarks/cohost/README.md)). Both ran together with no errors, but they compete for the GPU:
+
+| | Alone | Both busy |
+|---|---:|---:|
+| Splash generation (40K) | 177 tok/s | 147 tok/s (−17%) |
+| ASR, 55 s clip | 2.3 s | 9.1 s (about 4× slower) |
+| Peak wired memory | 23.0 GiB (Splash) | 25.6 GiB, with compression and 1.1 GB of swap |
+
+On Torch MPS, ASR took ~3.3 GiB. Running it on the Neural Engine is the next thing to try.
 
 ## NVFP4 KV cache in software
 
@@ -172,6 +180,7 @@ Both versions share the same downloaded model files.
 benchmarks/
   40k/       run.py (benchmark runner and grader), results, README
   100k/      build.py (pads the 40K prompts to ~100K tokens), results, README
+  cohost/    Splash + Qwen3-ASR running together: results, README
 ```
 
 The prompts come from the reference repo and aren't copied here. Each benchmark README explains how to fetch them, or how to rebuild them.
@@ -184,7 +193,7 @@ The prompts come from the reference repo and aren't copied here. Each benchmark 
 
 ## Next steps
 
-- Measure co-hosting with a speech model (ASR/TTS): memory, and how much Splash slows down.
+- Run Qwen3-ASR on the Neural Engine, so it stops competing with Splash for the GPU.
 - Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
 - Repeat the runs to separate engine differences from run-to-run luck.
 - Compare other engines (Sushi, llama.cpp, MLX).
