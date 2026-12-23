@@ -117,7 +117,21 @@ Qwen4-35B-A3B is a vision-language model, and Splash accepts base64 images for i
 
 **Real receipt photos** (20 phone photos from the public CORD dataset): 182 of 188 fields were read correctly (97%) after checking each miss by eye, in 1–2.6 s per photo, or about 9–10 s for 2304×4096 photos. The real errors were 2 misread digits on very faded printing, a wrapped item line read wrongly, one tax put under "discount" and one dropped prefix.
 
+**Chinese document photos** (16 phone photos of 8 page types from Real5-OmniDocBench, curled paper and uneven light): 97.7% mean character accuracy. A handwritten note, books, magazines, exam papers and textbooks scored 96–100%. A dense multi-column newspaper page was the weak spot (85–94%). About 10–16 s per page.
+
 The model card publishes only two vision scores: Chartography 27.8 and VideoIndex 52.9. There are none for MMMU, DocVQA or OCRBench.
+
+## Capacity: live ASR → LLM sessions
+
+How many live Chinese **speech recognition → LLM rephrase** sessions can run at once, with the rephrased text ready within 5 s of each pause? ([details](benchmarks/capacity/README.md), [issue #2](https://github.com/changtimwu/qwen4-mac-exp/issues/2))
+
+| ASR setup (Qwen3-ASR-0.6B on the Neural Engine) | Sessions meeting the 5 s target |
+|---|---:|
+| 1 speech-server | **8** (~7 allowing for pause detection) |
+| 2 speech-servers | **12** (~11) |
+| 3 speech-servers | no better than 2 |
+
+ASR is the bottleneck: one speech server handles one sentence at a time, and the Neural Engine fills up at about 12 sessions. The rephrase on Splash (8 requests at once) took only 0.4–1.1 s at every load. ASR accuracy on the test sentences was about 5.7% character error rate.
 
 ## NVFP4 KV cache in software
 
@@ -201,7 +215,8 @@ benchmarks/
   40k/       run.py (benchmark runner and grader), results, README
   100k/      build.py (pads the 40K prompts to ~100K tokens), results, README
   cohost/    Splash + ASR (GPU and Neural Engine) running together: results, scripts, README
-  vision/    base64 image tests: synthetic image (ask.py) and real receipt photos (receipts.py), results, README
+  vision/    base64 image tests: synthetic image, receipt photos, Chinese document photos; results, README
+  capacity/  live ASR → LLM rephrase sessions: simulator, results, README
 ```
 
 The prompts come from the reference repo and aren't copied here. Each benchmark README explains how to fetch them, or how to rebuild them.
@@ -214,8 +229,9 @@ The prompts come from the reference repo and aren't copied here. Each benchmark 
 
 ## Next steps
 
-- Add splitting into ≤30 s pieces for Neural Engine Qwen3-ASR, and test it with live, real-time audio.
-- Test vision on longer documents (multi-page, tables, Chinese text), and check whether 100K context still fits with vision on.
+- Add voice-activity detection (pause cutting) in front of Neural Engine Qwen3-ASR, and test it with a real microphone stream.
+- Test vision on tables and multi-page documents, and check whether 100K context still fits with vision on.
+- Capacity: test ASR on the GPU, longer LLM outputs (summaries), and real conversation audio.
 - Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
 - Repeat the runs to separate engine differences from run-to-run luck.
 - Compare other engines (Sushi, llama.cpp, MLX).

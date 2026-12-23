@@ -83,6 +83,44 @@ Large photos take longer because there are more image tokens to read. Shrinking 
 
 The raw answers and per-field checks are in `results/cord-test-0-19.json`. The photos themselves aren't copied here.
 
+## Chinese document photos (Real5-OmniDocBench)
+
+**Data:** [Real5-OmniDocBench](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench) (Apache-2.0) re-photographs the 1,355 pages of [OmniDocBench](https://huggingface.co/datasets/opendatalab/OmniDocBench) v1.5 under five real-world conditions, and reuses OmniDocBench's text annotations. I picked one mostly-text Simplified Chinese page from each of 8 document types (no tables or formulas, 300–1,300 characters where possible; the newspaper page has about 3,900). Each was tested in two photo conditions, **Warping** (curled paper) and **Illumination** (uneven light, such as a sunlit stripe): 16 photos, all 2160×3840. The dataset has no Traditional Chinese pages that are mostly text.
+
+**Task:** `chinese_docs.py` sends each photo as a base64 JPEG and asks, in Chinese, for all the body text in reading order as plain text (headers, footers and page numbers excluded). It compares the answer with the page's `text_block` and `title` annotations. `rescore.py` then normalizes both sides: it turns OmniDocBench's LaTeX circled numbers (`$\textcircled{1}$`) into digits, and compares letters and digits only, ignoring punctuation, spaces and fill-in blanks. Score = character accuracy = 1 − edit distance ÷ reference length. Settings: temperature 0, `--reasoning-effort none`, vision on.
+
+### Results (2026-12-23, Splash 1.9.1)
+
+| Page type | Characters | Warped paper | Uneven light | Time |
+|---|---:|---:|---:|---:|
+| Magazine | 830 | 100% | 98.6% | 13 s |
+| Book | 470 | 99.8% | 100% | 10 s |
+| Research report | 950 | 96.6%* | 99.9% | 14 s |
+| Exam paper | 1,180 | 99.6% | 99.4% | 16 s |
+| Colour textbook | 460 | 99.7% | 99.7% | 11 s |
+| Handwritten note | 590 | 97.6%* | 97.6%* | 11 s |
+| Slide | 470 | 96.4%* | 99.6% | 11 s |
+| Newspaper (dense, multi-column) | 3,850 | **85.1%** | **93.6%** | 38 s |
+| **Mean** | | | | **97.7%** |
+
+\* Checked by eye: these misses are mostly extra text the model included that the annotation leaves out (the research report's page header, a slide's instruction line, the labels in the note's map legend), not misreads.
+
+- **Handwriting:** the note on curled paper was read almost perfectly. In 3 places the model and the annotation disagree, and the photo shows the model is right ("垂直距离", "坡度", "高低", where the annotation has "重", "玻", "底").
+- **Newspaper:** the one weak spot. A whole page of small print in several columns plus adverts: the model misread some names and words (for example "宋" became "王"), skipped an advert and a byline, and mixed up the reading order in places. It did better in the evenly lit photo.
+- **Without the normalization**, the mean is 93.7%: the LaTeX circled numbers alone cost the note and the exam paper 15 and 3 points.
+- **Speed:** about 10–16 s per page, of which about 9 s is reading the photo (Splash resizes each to about 4,150 image tokens). The newspaper took 38 s to write about 2,400 output tokens.
+
+The answers, the reference text and every score are in `results/real5-omnidocbench-zh.json`; the pages used are listed in `results/real5-omnidocbench-zh-pages.json`. The photos aren't copied here.
+
+```sh
+# OmniDocBench.json (42 MB) holds the text annotations
+curl -LO https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/main/OmniDocBench.json
+# download each page in results/real5-omnidocbench-zh-pages.json from
+# Real5-OmniDocBench-<Warping|Illumination>/<image> into img/<Condition>__<image>
+python3 chinese_docs.py OmniDocBench.json results/real5-omnidocbench-zh-pages.json img results/my-run.json
+python3 rescore.py results/my-run.json
+```
+
 ## Memory cost
 
 All experts still fit in RAM. The encoder comes out of the room left for the KV cache:
