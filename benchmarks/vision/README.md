@@ -37,6 +37,52 @@ Answer, fully correct:
 
 The request took 0.85 s, with 448 prompt tokens (image included) and 59 output tokens. This was one small, simple image, so it shows the feature works, not how well it handles real documents.
 
+## Real receipt photos (CORD)
+
+**Data:** the first 20 photos (rows 0–19) of the test split of [CORD](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (`naver-clova-ix/cord-v2`, CC-BY-4.0). These are phone photos of Indonesian receipts, each with a human transcription. They include crumpled paper, faded printing, shadows, receipts held in a hand and coloured backgrounds. Sizes range from 432×648 to 2304×4096.
+
+**Task:** `receipts.py` sends each photo as a base64 JPEG and asks for JSON: each item's name, quantity and price, plus subtotal, discount, tax, total, cash and change. It then compares every field in the transcription with the answer. Names are compared on letters and digits only, and numbers on digits only. Settings: temperature 0, `--reasoning-effort none`, same server flags as above.
+
+```sh
+mkdir -p img
+curl -s "https://datasets-server.huggingface.co/rows?dataset=naver-clova-ix%2Fcord-v2&config=default&split=test&offset=0&length=20" -o rows.json
+python3 -c "import json,urllib.request as u
+for r in json.load(open('rows.json'))['rows']: u.urlretrieve(r['row']['image']['src'], f\"img/cord-test-{r['row_idx']}.jpg\")"
+python3 receipts.py rows.json img results/my-run.json
+```
+
+### Results (2026-12-23, Splash 1.9.1, vision on)
+
+| | Fields |
+|---|---:|
+| Automatic score | 175/188 (93%) |
+| After checking each miss by eye | **182/188 (97%)** |
+| Receipts with every field right (automatic) | 12/20 |
+
+I looked at the photo for each of the 13 misses:
+
+- **7 weren't the model's fault:**
+  - The transcription has typos. The receipt prints "CHOCO CUSTARD PASTRY" and "MANGGO", and the model read them correctly (rows 6 and 16).
+  - The grader looked in the wrong place. CORD stores some prices under `itemsubtotal` (row 12), and some items as sub-items of the line above (row 16), so they didn't line up. CORD also gives one subtotal as a list (row 13). In row 9, the "1" that CORD keeps in the item name was returned as the quantity.
+- **6 were real errors, across 4 receipts:**
+  - Row 7, 2 fields: on very faded blue printing, it read "909" as "709" and "10,091" as "10,071". Its numbers then no longer added up to the printed total of 111,000, and it didn't notice.
+  - Row 18, 2 fields: the item line wraps ("Propolis Cair 1" / "156000"), and it reported 156,000 as the quantity.
+  - Row 5, 1 field: it put the 10% "PB-1" restaurant tax under "discount". The amount was right.
+  - Row 8, 1 field: it left the "[REG]" prefix off an item name.
+
+The hardest-looking photos were read perfectly: a badly crumpled receipt with faded printing (row 4, 14/14) and a 2304×4096 photo (row 14, 23/23).
+
+**Speed:**
+
+| Photo size | Prompt tokens (image included) | Time per receipt |
+|---|---:|---:|
+| up to ~960×1280 | 380–1,300 | 1.0–2.6 s |
+| 2304×4096 (rows 5 and 14) | ~4,180 | 9.2–9.9 s |
+
+Large photos take longer because there are more image tokens to read. Shrinking photos before sending them, or lowering `--max-image-pixels`, would speed this up. That wasn't tested.
+
+The raw answers and per-field checks are in `results/cord-test-0-19.json`. The photos themselves aren't copied here.
+
 ## Memory cost
 
 All experts still fit in RAM. The encoder comes out of the room left for the KV cache:

@@ -1,0 +1,1673 @@
+[
+ {
+  "row": 0,
+  "seconds": 1.0,
+  "usage": {
+   "prompt_tokens": 382,
+   "completion_tokens": 126,
+   "total_tokens": 508,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   7,
+   7
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "-TICKET CP",
+    "-TICKET CP",
+    true
+   ],
+   [
+    "item1.price",
+    "60.000",
+    "60.000",
+    true
+   ],
+   [
+    "item1.qty",
+    "2",
+    "2",
+    true
+   ],
+   [
+    "subtotal",
+    "60.000",
+    "60.000",
+    true
+   ],
+   [
+    "discount",
+    "-60.000",
+    "-60.000",
+    true
+   ],
+   [
+    "tax",
+    "5.455",
+    "5.455",
+    true
+   ],
+   [
+    "total",
+    "60.000",
+    "60.000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"-TICKET CP\",\n            \"qty\": \"2\",\n            \"price\": \"60.000\"\n        }\n    ],\n    \"subtotal\": \"60.000\",\n    \"discount\": \"-60.000\",\n    \"tax\": \"5.455\",\n    \"total\": \"60.000\",\n    \"cash\": \"60.000\",\n    \"change\": null\n}\n```"
+ },
+ {
+  "row": 1,
+  "seconds": 2.1,
+  "usage": {
+   "prompt_tokens": 1302,
+   "completion_tokens": 178,
+   "total_tokens": 1480,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   8,
+   8
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "J.STB PROMO",
+    "J.STB PROMO",
+    true
+   ],
+   [
+    "item1.price",
+    "17500",
+    "17500",
+    true
+   ],
+   [
+    "item2.name",
+    "Y.B.BAT",
+    "Y.B.BAT",
+    true
+   ],
+   [
+    "item2.price",
+    "46000",
+    "46000",
+    true
+   ],
+   [
+    "item3.name",
+    "Y.BASO PROM",
+    "Y.BASO PROM",
+    true
+   ],
+   [
+    "item3.price",
+    "27500",
+    "27500",
+    true
+   ],
+   [
+    "total",
+    "91000",
+    "91000",
+    true
+   ],
+   [
+    "cash",
+    "91000",
+    "91000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"J.STB PROMO\",\n            \"qty\": null,\n            \"price\": \"17500\"\n        },\n        {\n            \"name\": \"Y.B.BAT\",\n            \"qty\": null,\n            \"price\": \"46000\"\n        },\n        {\n            \"name\": \"Y.BASO PROM\",\n            \"qty\": null,\n            \"price\": \"27500\"\n        }\n    ],\n    \"subtotal\": null,\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"91000\",\n    \"cash\": \"91000\",\n    \"change\": null\n}\n```"
+ },
+ {
+  "row": 2,
+  "seconds": 1.88,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 166,
+   "total_tokens": 1348,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   7,
+   7
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "JASMINE MT ( L )",
+    "JASMINE MT (L)",
+    true
+   ],
+   [
+    "item1.price",
+    "24,000",
+    "24.000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "28,000",
+    "28.000",
+    true
+   ],
+   [
+    "total",
+    "28,000",
+    "28.000",
+    true
+   ],
+   [
+    "cash",
+    "100,000",
+    "100.000",
+    true
+   ],
+   [
+    "change",
+    "72,000",
+    "72.000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"JASMINE MT (L)\",\n            \"qty\": \"1\",\n            \"price\": \"24.000\"\n        },\n        {\n            \"name\": \"COCONUT JELLY (L)\",\n            \"qty\": \"1\",\n            \"price\": \"4.000\"\n        }\n    ],\n    \"subtotal\": \"28.000\",\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"28.000\",\n    \"cash\": \"100.000\",\n    \"change\": \"72.000\"\n}\n```"
+ },
+ {
+  "row": 3,
+  "seconds": 1.64,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 115,
+   "total_tokens": 1297,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   6,
+   6
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "DONAT GULA",
+    "DONAT GULA",
+    true
+   ],
+   [
+    "item1.price",
+    "11,000",
+    "@11000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1X",
+    "1X",
+    true
+   ],
+   [
+    "subtotal",
+    "11,000",
+    "11,000",
+    true
+   ],
+   [
+    "total",
+    "11,000",
+    "11,000",
+    true
+   ],
+   [
+    "cash",
+    "11,000",
+    "11,000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"DONAT GULA\",\n            \"qty\": \"1X\",\n            \"price\": \"@11000\"\n        }\n    ],\n    \"subtotal\": \"11,000\",\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"11,000\",\n    \"cash\": \"11,000\",\n    \"change\": null\n}\n```"
+ },
+ {
+  "row": 4,
+  "seconds": 2.13,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 212,
+   "total_tokens": 1394,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   14,
+   14
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "ICE BLACKCOFFE",
+    "ICE BLACKCOFFE",
+    true
+   ],
+   [
+    "item1.price",
+    "82,000",
+    "82,000",
+    true
+   ],
+   [
+    "item1.qty",
+    "2",
+    "2",
+    true
+   ],
+   [
+    "item2.name",
+    "AVOCADO COFFEE",
+    "AVOCADO COFFEE",
+    true
+   ],
+   [
+    "item2.price",
+    "61,000",
+    "61,000",
+    true
+   ],
+   [
+    "item2.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item3.name",
+    "CHIKEN KATSU FF",
+    "CHIKEN KATSU FF",
+    true
+   ],
+   [
+    "item3.price",
+    "51,000",
+    "51,000",
+    true
+   ],
+   [
+    "item3.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "194,000",
+    "194,000",
+    true
+   ],
+   [
+    "discount",
+    "19,400",
+    "19,400",
+    true
+   ],
+   [
+    "total",
+    "174,600",
+    "174,600",
+    true
+   ],
+   [
+    "cash",
+    "200,000",
+    "200,000",
+    true
+   ],
+   [
+    "change",
+    "25,400",
+    "25,400",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"ICE BLACKCOFFE\",\n            \"qty\": \"2\",\n            \"price\": \"82,000\"\n        },\n        {\n            \"name\": \"AVOCADO COFFEE\",\n            \"qty\": \"1\",\n            \"price\": \"61,000\"\n        },\n        {\n            \"name\": \"CHIKEN KATSU FF\",\n            \"qty\": \"1\",\n            \"price\": \"51,000\"\n        }\n    ],\n    \"subtotal\": \"194,000\",\n    \"discount\": \"19,400\",\n    \"tax\": null,\n    \"total\": \"174,600\",\n    \"cash\": \"200,000\",\n    \"change\": \"25,400\"\n}\n```"
+ },
+ {
+  "row": 5,
+  "seconds": 9.23,
+  "usage": {
+   "prompt_tokens": 4182,
+   "completion_tokens": 154,
+   "total_tokens": 4336,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   5,
+   6
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "TRAD KY TOAST CARTE",
+    "TRAD KY TOAST CARTE",
+    true
+   ],
+   [
+    "item1.price",
+    "28.182",
+    "28.182",
+    true
+   ],
+   [
+    "subtotal",
+    "28.182",
+    "28.182",
+    true
+   ],
+   [
+    "tax",
+    "2.818",
+    null,
+    false
+   ],
+   [
+    "total",
+    "31.000",
+    "31.000",
+    true
+   ],
+   [
+    "cash",
+    "31.000",
+    "31.000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"TRAD KY TOAST CARTE\",\n      \"qty\": \"1.00\",\n      \"price\": \"28.182\"\n    }\n  ],\n  \"subtotal\": \"28.182\",\n  \"discount\": {\n    \"name\": \"PB-1\",\n    \"rate\": \"10%\",\n    \"price\": \"2.818\"\n  },\n  \"tax\": null,\n  \"total\": \"31.000\",\n  \"cash\": \"31.000\",\n  \"change\": null\n}\n```"
+ },
+ {
+  "row": 6,
+  "seconds": 2.13,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 195,
+   "total_tokens": 1377,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   11,
+   12
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "EGG TART",
+    "EGG TART",
+    true
+   ],
+   [
+    "item1.price",
+    "13,000",
+    "13,000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item2.name",
+    "CHOCO CUS ARD PASTRY",
+    "CHOCO CUSTARD PASTRY",
+    false
+   ],
+   [
+    "item2.price",
+    "24,000",
+    "24,000",
+    true
+   ],
+   [
+    "item2.qty",
+    "2",
+    "2",
+    true
+   ],
+   [
+    "item3.name",
+    "REDBEAN BREAD",
+    "REDBEAN BREAD",
+    true
+   ],
+   [
+    "item3.price",
+    "9,000",
+    "9,000",
+    true
+   ],
+   [
+    "item3.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "total",
+    "46,000",
+    "46,000",
+    true
+   ],
+   [
+    "cash",
+    "50,000",
+    "50,000",
+    true
+   ],
+   [
+    "change",
+    "4,000",
+    "4,000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"EGG TART\",\n            \"qty\": \"1\",\n            \"price\": \"13,000\"\n        },\n        {\n            \"name\": \"CHOCO CUSTARD PASTRY\",\n            \"qty\": \"2\",\n            \"price\": \"24,000\"\n        },\n        {\n            \"name\": \"REDBEAN BREAD\",\n            \"qty\": \"1\",\n            \"price\": \"9,000\"\n        }\n    ],\n    \"subtotal\": null,\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"46,000\",\n    \"cash\": \"50,000\",\n    \"change\": \"4,000\"\n}\n```"
+ },
+ {
+  "row": 7,
+  "seconds": 1.36,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 159,
+   "total_tokens": 747,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   4,
+   6
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "Kupon 15",
+    "Kupon 15",
+    true
+   ],
+   [
+    "item1.price",
+    "100,000",
+    "100,000",
+    true
+   ],
+   [
+    "subtotal",
+    "100,909",
+    "100,709",
+    false
+   ],
+   [
+    "tax",
+    "10,091",
+    "10,071",
+    false
+   ],
+   [
+    "total",
+    "111,000",
+    "111,000",
+    true
+   ],
+   [
+    "cash",
+    "Rp. 111,000",
+    "Rp.111,000",
+    true
+   ]
+  ],
+  "answer": "{\n    \"items\": [\n        {\n            \"name\": \"Kupon 15\",\n            \"qty\": \"1\",\n            \"price\": \"100,000\"\n        },\n        {\n            \"name\": \"ADD CHICKEN BOX\",\n            \"qty\": \"1\",\n            \"price\": \"709\"\n        }\n    ],\n    \"subtotal\": \"100,709\",\n    \"discount\": null,\n    \"tax\": \"10,071\",\n    \"total\": \"111,000\",\n    \"cash\": \"Rp.111,000\",\n    \"change\": null\n}"
+ },
+ {
+  "row": 8,
+  "seconds": 2.04,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 189,
+   "total_tokens": 1371,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   5,
+   6
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "[REG] BLACK SAKURA",
+    "BLACK SAKURA",
+    false
+   ],
+   [
+    "item1.price",
+    "45,455",
+    "45,455",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "45,455",
+    "45,455",
+    true
+   ],
+   [
+    "tax",
+    "4,545",
+    "4,545",
+    true
+   ],
+   [
+    "total",
+    "50,000",
+    "50,000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"BLACK SAKURA\",\n            \"qty\": \"1\",\n            \"price\": \"45,455\"\n        },\n        {\n            \"name\": \"COOKIE DOH SAUCES\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        },\n        {\n            \"name\": \"NATA DE COCO\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        }\n    ],\n    \"subtotal\": \"45,455\",\n    \"discount\": null,\n    \"tax\": \"4,545\",\n    \"total\": \"50,000\",\n    \"cash\": \"50,000\",\n    \"change\": null\n}\n```"
+ },
+ {
+  "row": 9,
+  "seconds": 1.06,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 114,
+   "total_tokens": 702,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   4,
+   5
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "Bumbu Kaldu Ayam 1",
+    "Bumbu Kaldu Ayam",
+    false
+   ],
+   [
+    "item1.price",
+    "36000",
+    "36000",
+    true
+   ],
+   [
+    "subtotal",
+    "36000",
+    "36000",
+    true
+   ],
+   [
+    "cash",
+    "50000",
+    "50000",
+    true
+   ],
+   [
+    "change",
+    "14000",
+    "14000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"Bumbu Kaldu Ayam\",\n            \"qty\": \"1\",\n            \"price\": \"36000\"\n        }\n    ],\n    \"subtotal\": \"36000\",\n    \"discount\": \"0%\",\n    \"tax\": null,\n    \"total\": null,\n    \"cash\": \"50000\",\n    \"change\": \"14000\"\n}\n```"
+ },
+ {
+  "row": 10,
+  "seconds": 1.11,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 124,
+   "total_tokens": 712,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   7,
+   7
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "CINNAMON SUGAR",
+    "CINNAMON SUGAR",
+    true
+   ],
+   [
+    "item1.price",
+    "17,000",
+    "17,000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1 x",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "17,000",
+    "17,000",
+    true
+   ],
+   [
+    "total",
+    "17,000",
+    "17,000",
+    true
+   ],
+   [
+    "cash",
+    "20,000",
+    "20,000",
+    true
+   ],
+   [
+    "change",
+    "3,000",
+    "3,000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"CINNAMON SUGAR\",\n            \"qty\": \"1\",\n            \"price\": \"17,000\"\n        }\n    ],\n    \"subtotal\": \"17,000\",\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"17,000\",\n    \"cash\": \"20,000\",\n    \"change\": \"3,000\"\n}\n```"
+ },
+ {
+  "row": 11,
+  "seconds": 1.15,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 116,
+   "total_tokens": 704,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   6,
+   6
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "BANABERRY FRESH CREAM CAK",
+    "BANABERRY FRESH CREAM CAK",
+    true
+   ],
+   [
+    "item1.price",
+    "230,000",
+    "230,000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "total",
+    "230,000",
+    "230,000",
+    true
+   ],
+   [
+    "cash",
+    "230,000",
+    "230,000",
+    true
+   ],
+   [
+    "change",
+    "0",
+    "0",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [{\n            \"name\": \"BANABERRY FRESH CREAM CAK\",\n            \"qty\": \"1\",\n            \"price\": \"230,000\"\n        }\n    ],\n    \"subtotal\": null,\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"230,000\",\n    \"cash\": \"230,000\",\n    \"change\": \"0\"\n}\n```"
+ },
+ {
+  "row": 12,
+  "seconds": 1.22,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 153,
+   "total_tokens": 741,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   6,
+   8
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "BLUS WANITA",
+    "BLUS WANITA",
+    true
+   ],
+   [
+    "item1.price",
+    null,
+    "120,000",
+    false
+   ],
+   [
+    "item1.qty",
+    "1",
+    1,
+    true
+   ],
+   [
+    "item2.name",
+    "SHOPPING BAG",
+    "SHOPPING BAG",
+    true
+   ],
+   [
+    "item2.price",
+    null,
+    "0",
+    false
+   ],
+   [
+    "item2.qty",
+    "1",
+    1,
+    true
+   ],
+   [
+    "total",
+    "120,000",
+    "120,000",
+    true
+   ],
+   [
+    "change",
+    "0",
+    "0",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"BLUS WANITA\",\n            \"qty\": 1,\n            \"price\": \"120,000\"\n        },\n        {\n            \"name\": \"SHOPPING BAG\",\n            \"qty\": 1,\n            \"price\": \"0\"\n        }\n    ],\n    \"subtotal\": \"120,000\",\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"120,000\",\n    \"cash\": \"120,000\",\n    \"change\": \"0\"\n}\n```"
+ },
+ {
+  "row": 13,
+  "seconds": 1.91,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 164,
+   "total_tokens": 1346,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   10,
+   11
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "BASO KUAH",
+    "BASO KUAH",
+    true
+   ],
+   [
+    "item1.price",
+    "43.636",
+    "43.636",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item2.name",
+    "A.MINERAL GELAS",
+    "A.MINERAL GELAS",
+    true
+   ],
+   [
+    "item2.price",
+    "3,000",
+    "3.000",
+    true
+   ],
+   [
+    "item2.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    [
+     "46.636",
+     "46.636"
+    ],
+    "46.636",
+    false
+   ],
+   [
+    "tax",
+    "4.664",
+    "4.664",
+    true
+   ],
+   [
+    "total",
+    "51.300",
+    "51.300",
+    true
+   ],
+   [
+    "cash",
+    "52.000",
+    "52.000",
+    true
+   ],
+   [
+    "change",
+    "700",
+    "700",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"BASO KUAH\",\n            \"qty\": \"1\",\n            \"price\": \"43.636\"\n        },\n        {\n            \"name\": \"A.MINERAL GELAS\",\n            \"qty\": \"1\",\n            \"price\": \"3.000\"\n        }\n    ],\n    \"subtotal\": \"46.636\",\n    \"discount\": null,\n    \"tax\": \"4.664\",\n    \"total\": \"51.300\",\n    \"cash\": \"52.000\",\n    \"change\": \"700\"\n}\n```"
+ },
+ {
+  "row": 14,
+  "seconds": 9.88,
+  "usage": {
+   "prompt_tokens": 4182,
+   "completion_tokens": 323,
+   "total_tokens": 4505,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   23,
+   23
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "RedVelvet Cheese Slc",
+    "RedVelvet Cheese Slc",
+    true
+   ],
+   [
+    "item1.price",
+    "38,000",
+    "38,000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item2.name",
+    "Chicken Baked Rice",
+    "Chicken Baked Rice",
+    true
+   ],
+   [
+    "item2.price",
+    "55,000",
+    "55,000",
+    true
+   ],
+   [
+    "item2.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item3.name",
+    "Fish n Chips",
+    "Fish n Chips",
+    true
+   ],
+   [
+    "item3.price",
+    "65,000",
+    "65,000",
+    true
+   ],
+   [
+    "item3.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item4.name",
+    "Mushroom Soup",
+    "Mushroom Soup",
+    true
+   ],
+   [
+    "item4.price",
+    "35,000",
+    "35,000",
+    true
+   ],
+   [
+    "item4.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item5.name",
+    "Chamomile",
+    "Chamomile",
+    true
+   ],
+   [
+    "item5.price",
+    "25,000",
+    "25,000",
+    true
+   ],
+   [
+    "item5.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item6.name",
+    "Iced Tea",
+    "Iced Tea",
+    true
+   ],
+   [
+    "item6.price",
+    "20,000",
+    "20,000",
+    true
+   ],
+   [
+    "item6.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "238,000",
+    "238,000",
+    true
+   ],
+   [
+    "tax",
+    "25,585",
+    "25,585",
+    true
+   ],
+   [
+    "total",
+    "281,435",
+    "281,435",
+    true
+   ],
+   [
+    "cash",
+    "200,000",
+    "200,000",
+    true
+   ],
+   [
+    "change",
+    "18,565",
+    "18,565",
+    true
+   ]
+  ],
+  "answer": "{\n    \"items\": [\n        {\n            \"name\": \"RedVelvet Cheese Slc\",\n            \"qty\": \"1\",\n            \"price\": \"38,000\"\n        },\n        {\n            \"name\": \"Chicken Baked Rice\",\n            \"qty\": \"1\",\n            \"price\": \"55,000\"\n        },\n        {\n            \"name\": \"Fish n Chips\",\n            \"qty\": \"1\",\n            \"price\": \"65,000\"\n        },\n        {\n            \"name\": \"Mushroom Soup\",\n            \"qty\": \"1\",\n            \"price\": \"35,000\"\n        },\n        {\n            \"name\": \"Chamomile\",\n            \"qty\": \"1\",\n            \"price\": \"25,000\"\n        },\n        {\n            \"name\": \"Iced Tea\",\n            \"qty\": \"1\",\n            \"price\": \"20,000\"\n        }\n    ],\n    \"subtotal\": \"238,000\",\n    \"discount\": \"100,000\",\n    \"tax\": \"25,585\",\n    \"total\": \"281,435\",\n    \"cash\": \"200,000\",\n    \"change\": \"18,565\"\n}"
+ },
+ {
+  "row": 15,
+  "seconds": 1.19,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 153,
+   "total_tokens": 741,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   9,
+   9
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "Lemon Tea (L)",
+    "Lemon Tea (L)",
+    true
+   ],
+   [
+    "item1.price",
+    "25.000",
+    "25.000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item2.name",
+    "Caramel Small",
+    "Caramel Small",
+    true
+   ],
+   [
+    "item2.price",
+    "38.000",
+    "38.000",
+    true
+   ],
+   [
+    "item2.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "total",
+    "63.000",
+    "63.000",
+    true
+   ],
+   [
+    "cash",
+    "70.000",
+    "70.000",
+    true
+   ],
+   [
+    "change",
+    "7.000",
+    "7.000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"Lemon Tea (L)\",\n      \"qty\": \"1\",\n      \"price\": \"25.000\"\n    },\n    {\n      \"name\": \"Caramel Small\",\n      \"qty\": \"1\",\n      \"price\": \"38.000\"\n    }\n  ],\n  \"subtotal\": null,\n  \"discount\": null,\n  \"tax\": null,\n  \"total\": \"63.000\",\n  \"cash\": \"70.000\",\n  \"change\": \"7.000\"\n}\n```"
+ },
+ {
+  "row": 16,
+  "seconds": 2.4,
+  "usage": {
+   "prompt_tokens": 1182,
+   "completion_tokens": 271,
+   "total_tokens": 1453,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   9,
+   11
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "[LG] BLACK SAKURA",
+    "[LG] BLACK SAKURA",
+    true
+   ],
+   [
+    "item1.price",
+    "59,091",
+    "59,091",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item2.name",
+    "IVINERAL WATER (bundling) 5k",
+    "LONGAN",
+    false
+   ],
+   [
+    "item2.price",
+    "4,545",
+    "0",
+    false
+   ],
+   [
+    "item2.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "63,636",
+    "63,636",
+    true
+   ],
+   [
+    "tax",
+    "6,364",
+    "6,364",
+    true
+   ],
+   [
+    "total",
+    "70,000",
+    "70,000",
+    true
+   ],
+   [
+    "cash",
+    "100,000",
+    "100,000",
+    true
+   ],
+   [
+    "change",
+    "30,000",
+    "30,000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"[LG] BLACK SAKURA\",\n            \"qty\": \"1\",\n            \"price\": \"59,091\"\n        },\n        {\n            \"name\": \"LONGAN\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        },\n        {\n            \"name\": \"ROASTED ALMOND\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        },\n        {\n            \"name\": \"MANGGO\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        },\n        {\n            \"name\": \"MINERAL WATER (bundling) 5k\",\n            \"qty\": \"1\",\n            \"price\": \"4,545\"\n        }\n    ],\n    \"subtotal\": \"63,636\",\n    \"discount\": null,\n    \"tax\": \"6,364\",\n    \"total\": \"70,000\",\n    \"cash\": \"100,000\",\n    \"change\": \"30,000\"\n}\n```"
+ },
+ {
+  "row": 17,
+  "seconds": 2.58,
+  "usage": {
+   "prompt_tokens": 1302,
+   "completion_tokens": 299,
+   "total_tokens": 1601,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   21,
+   21
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "Goblin's Mace",
+    "Goblin's Mace",
+    true
+   ],
+   [
+    "item1.price",
+    "25,000",
+    "25,000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item2.name",
+    "Mozarella Hot Dog",
+    "Mozarella Hot Dog",
+    true
+   ],
+   [
+    "item2.price",
+    "38,000",
+    "38,000",
+    true
+   ],
+   [
+    "item2.qty",
+    "2",
+    "2",
+    true
+   ],
+   [
+    "item3.name",
+    "Chili Pepper Croquette",
+    "Chili Pepper Croquette",
+    true
+   ],
+   [
+    "item3.price",
+    "14,000",
+    "14,000",
+    true
+   ],
+   [
+    "item3.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item4.name",
+    "Cheese Croquette",
+    "Cheese Croquette",
+    true
+   ],
+   [
+    "item4.price",
+    "14,000",
+    "14,000",
+    true
+   ],
+   [
+    "item4.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item5.name",
+    "Plastik Amook",
+    "Plastik Amook",
+    true
+   ],
+   [
+    "item5.price",
+    "0",
+    "0",
+    true
+   ],
+   [
+    "item5.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "item6.name",
+    "Plastik Putih Take Away",
+    "Plastik Putih Take Away",
+    true
+   ],
+   [
+    "item6.price",
+    "0",
+    "0",
+    true
+   ],
+   [
+    "item6.qty",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "subtotal",
+    "91,000",
+    "91,000",
+    true
+   ],
+   [
+    "discount",
+    "(0)",
+    "(0)",
+    true
+   ],
+   [
+    "total",
+    "Rp. 91,000",
+    "Rp. 91,000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"Goblin's Mace\",\n            \"qty\": \"1\",\n            \"price\": \"25,000\"\n        },\n        {\n            \"name\": \"Mozarella Hot Dog\",\n            \"qty\": \"2\",\n            \"price\": \"38,000\"\n        },\n        {\n            \"name\": \"Chili Pepper Croquette\",\n            \"qty\": \"1\",\n            \"price\": \"14,000\"\n        },\n        {\n            \"name\": \"Cheese Croquette\",\n            \"qty\": \"1\",\n            \"price\": \"14,000\"\n        },\n        {\n            \"name\": \"Plastik Amook\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        },\n        {\n            \"name\": \"Plastik Putih Take Away\",\n            \"qty\": \"1\",\n            \"price\": \"0\"\n        }\n    ],\n    \"subtotal\": \"91,000\",\n    \"discount\": \"(0)\",\n    \"tax\": null,\n    \"total\": \"Rp. 91,000\",\n    \"cash\": null,\n    \"change\": null\n}\n```"
+ },
+ {
+  "row": 18,
+  "seconds": 1.14,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 126,
+   "total_tokens": 714,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   4,
+   6
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "Propolis Cair",
+    "Propolis Cair 1",
+    false
+   ],
+   [
+    "item1.price",
+    "156000",
+    "156000",
+    true
+   ],
+   [
+    "item1.qty",
+    "1",
+    "156000",
+    false
+   ],
+   [
+    "total",
+    "156000",
+    "156000",
+    true
+   ],
+   [
+    "cash",
+    "156000",
+    "156000",
+    true
+   ],
+   [
+    "change",
+    "Rp. 0",
+    "Rp. 0",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"Propolis Cair 1\",\n            \"qty\": \"156000\",\n            \"price\": \"156000\"\n        }\n    ],\n    \"subtotal\": \"156000\",\n    \"discount\": null,\n    \"tax\": null,\n    \"total\": \"156000\",\n    \"cash\": \"156000\",\n    \"change\": \"Rp. 0\"\n}\n```"
+ },
+ {
+  "row": 19,
+  "seconds": 1.25,
+  "usage": {
+   "prompt_tokens": 588,
+   "completion_tokens": 155,
+   "total_tokens": 743,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "prefix_tokens": 0,
+    "state_source": null,
+    "lost_state": false,
+    "reuse_end": "nothing_matched",
+    "reuse_end_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "score": [
+   9,
+   9
+  ],
+  "checks": [
+   [
+    "item1.name",
+    "AMBUSH DBL CHS",
+    "AMBUSH DBL CHS",
+    true
+   ],
+   [
+    "item1.price",
+    "60000",
+    "60000",
+    true
+   ],
+   [
+    "item1.qty",
+    "4",
+    "4",
+    true
+   ],
+   [
+    "item2.name",
+    "AMBUSH CHS BUR",
+    "AMBUSH CHS BUR",
+    true
+   ],
+   [
+    "item2.price",
+    "100000",
+    "100000",
+    true
+   ],
+   [
+    "item2.qty",
+    "10",
+    "10",
+    true
+   ],
+   [
+    "subtotal",
+    "160000",
+    "160000",
+    true
+   ],
+   [
+    "tax",
+    "16000",
+    "16000",
+    true
+   ],
+   [
+    "total",
+    "176000",
+    "176000",
+    true
+   ]
+  ],
+  "answer": "```json\n{\n    \"items\": [\n        {\n            \"name\": \"AMBUSH DBL CHS\",\n            \"qty\": \"4\",\n            \"price\": \"60000\"\n        },\n        {\n            \"name\": \"AMBUSH CHS BUR\",\n            \"qty\": \"10\",\n            \"price\": \"100000\"\n        }\n    ],\n    \"subtotal\": \"160000\",\n    \"discount\": null,\n    \"tax\": \"16000\",\n    \"total\": \"176000\",\n    \"cash\": null,\n    \"change\": null\n}\n```"
+ }
+]

@@ -115,6 +115,8 @@ Qwen4-35B-A3B is a vision-language model, and Splash accepts base64 images for i
 
 **Tested** ([details](benchmarks/vision/README.md)): an 800×500 test image with an invoice number, a total and three shapes was read fully correctly in 0.85 s. Vision added 0.84 GiB of weights (idle wired memory went from 22.2 to 23.3 GiB). All experts still fit in RAM, but the room for the KV cache shrank from 3.44 to 2.77 GiB. Splash refuses video for Qwen4.
 
+**Real receipt photos** (20 phone photos from the public CORD dataset): 182 of 188 fields were read correctly (97%) after checking each miss by eye, in 1–2.6 s per photo, or about 9–10 s for 2304×4096 photos. The real errors were 2 misread digits on very faded printing, a wrapped item line read wrongly, one tax put under "discount" and one dropped prefix.
+
 The model card publishes only two vision scores: Chartography 27.8 and VideoIndex 52.9. There are none for MMMU, DocVQA or OCRBench.
 
 ## NVFP4 KV cache in software
@@ -199,7 +201,7 @@ benchmarks/
   40k/       run.py (benchmark runner and grader), results, README
   100k/      build.py (pads the 40K prompts to ~100K tokens), results, README
   cohost/    Splash + ASR (GPU and Neural Engine) running together: results, scripts, README
-  vision/    base64 image test: ask.py, make_image.py, test.png, README
+  vision/    base64 image tests: synthetic image (ask.py) and real receipt photos (receipts.py), results, README
 ```
 
 The prompts come from the reference repo and aren't copied here. Each benchmark README explains how to fetch them, or how to rebuild them.
@@ -213,7 +215,7 @@ The prompts come from the reference repo and aren't copied here. Each benchmark 
 ## Next steps
 
 - Add splitting into ≤30 s pieces for Neural Engine Qwen3-ASR, and test it with live, real-time audio.
-- Test vision on real documents and photos, and check whether 100K context still fits with vision on.
+- Test vision on longer documents (multi-page, tables, Chinese text), and check whether 100K context still fits with vision on.
 - Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
 - Repeat the runs to separate engine differences from run-to-run luck.
 - Compare other engines (Sushi, llama.cpp, MLX).
