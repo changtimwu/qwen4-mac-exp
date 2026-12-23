@@ -109,6 +109,14 @@ On Torch MPS, ASR took ~3.3 GiB.
 
 The Neural Engine keeps ASR fast under load and saves ~3 GiB, but it doesn't spare Splash: shared memory bandwidth, CPU and power still slow Splash about as much as the GPU version did. The Neural Engine build of Qwen3-ASR only accepts clips up to 30 s. Parakeet is the lightest option but doesn't support Chinese.
 
+## Vision (image input)
+
+Qwen4-35B-A3B is a vision-language model, and Splash accepts base64 images for it in the OpenAI format (`image_url` with a `data:image/...;base64,` URL). The video's `--language-only` flag turns vision off. To turn it on, start Splash without that flag. The first start also needs to leave out `--offline`, to download the 903 MB vision encoder.
+
+**Tested** ([details](benchmarks/vision/README.md)): an 800×500 test image with an invoice number, a total and three shapes was read fully correctly in 0.85 s. Vision added 0.84 GiB of weights (idle wired memory went from 22.2 to 23.3 GiB). All experts still fit in RAM, but the room for the KV cache shrank from 3.44 to 2.77 GiB. Splash refuses video for Qwen4.
+
+The model card publishes only two vision scores: Chartography 27.8 and VideoIndex 52.9. There are none for MMMU, DocVQA or OCRBench.
+
 ## NVFP4 KV cache in software
 
 The video's flags include `--kv-format nvfp4`. This stores the attention KV cache (the model's memory of the prompt) in **NVFP4**, NVIDIA's 4-bit floating-point format:
@@ -190,7 +198,8 @@ Both versions share the same downloaded model files.
 benchmarks/
   40k/       run.py (benchmark runner and grader), results, README
   100k/      build.py (pads the 40K prompts to ~100K tokens), results, README
-  cohost/    Splash + Qwen3-ASR running together: results, README
+  cohost/    Splash + ASR (GPU and Neural Engine) running together: results, scripts, README
+  vision/    base64 image test: ask.py, make_image.py, test.png, README
 ```
 
 The prompts come from the reference repo and aren't copied here. Each benchmark README explains how to fetch them, or how to rebuild them.
@@ -204,6 +213,7 @@ The prompts come from the reference repo and aren't copied here. Each benchmark 
 ## Next steps
 
 - Add splitting into ≤30 s pieces for Neural Engine Qwen3-ASR, and test it with live, real-time audio.
+- Test vision on real documents and photos, and check whether 100K context still fits with vision on.
 - Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
 - Repeat the runs to separate engine differences from run-to-run luck.
 - Compare other engines (Sushi, llama.cpp, MLX).
