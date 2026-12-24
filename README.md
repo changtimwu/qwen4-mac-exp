@@ -125,13 +125,15 @@ The model card publishes only two vision scores: Chartography 27.8 and VideoInde
 
 How many live Chinese **speech recognition → LLM rephrase** sessions can run at once, with the rephrased text ready within 5 s of each pause? ([details](benchmarks/capacity/README.md), [issue #2](https://github.com/changtimwu/qwen4-mac-exp/issues/2))
 
-| ASR setup (Qwen3-ASR-0.6B on the Neural Engine) | Sessions meeting the 5 s target |
+| ASR setup (Qwen3-ASR-0.6B) | Sessions meeting the 5 s target |
 |---|---:|
-| 1 speech-server | **8** (~7 allowing for pause detection) |
-| 2 speech-servers | **12** (~11) |
-| 3 speech-servers | no better than 2 |
+| Neural Engine, 1 speech-server | **8** (~7 allowing for pause detection) |
+| Neural Engine, 2 speech-servers | **12** (~11) |
+| Neural Engine, 3 speech-servers | no better than 2 |
+| **GPU, 1 sglang-omni server** | **14** (including pause detection) |
+| GPU, 2 sglang-omni servers | worse: 16 sessions fail |
 
-ASR is the bottleneck: one speech server handles one sentence at a time, and the Neural Engine fills up at about 12 sessions. The rephrase on Splash (8 requests at once) took only 0.4–1.1 s at every load. ASR accuracy on the test sentences was about 5.7% character error rate.
+ASR is the bottleneck: each server handles one sentence at a time, and the Neural Engine fills up at about 12 sessions. The rephrase on Splash (8 requests at once) took only 0.5–1.1 s (p95), except with two GPU ASR servers, which slowed it badly. On the same sentences, the character error rate was 4.9% on the GPU and 5.6% on the Neural Engine. These are short rephrases; longer LLM outputs weren't tested.
 
 ## NVFP4 KV cache in software
 
@@ -231,7 +233,7 @@ The prompts come from the reference repo and aren't copied here. Each benchmark 
 
 - Add voice-activity detection (pause cutting) in front of Neural Engine Qwen3-ASR, and test it with a real microphone stream.
 - Test vision on tables and multi-page documents, and check whether 100K context still fits with vision on.
-- Capacity: test ASR on the GPU, longer LLM outputs (summaries), and real conversation audio.
+- Capacity: test longer LLM outputs (summaries), and real conversation audio.
 - Measure the speed of capped expert memory (for example `--expert-memory 12G`) on 32 GB.
 - Repeat the runs to separate engine differences from run-to-run luck.
 - Compare other engines (Sushi, llama.cpp, MLX).
